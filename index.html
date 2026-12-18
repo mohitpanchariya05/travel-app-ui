@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YatraGo — Travel Booking App UI Concept for India</title>
+<meta name="description" content="YatraGo is a fictional UI/UX portfolio concept: a mobile-first travel booking app for Indian destinations. Concept work only — no real bookings.">
+<style>
+:root{
+  --sky:#0ea5e9; --sky-dark:#0284c7; --sky-deep:#0c4a6e; --sky-soft:#e0f2fe;
+  --sunset:#f97316; --sunset-2:#ff6b35; --sunset-soft:#fff1e6;
+  --sand:#fff7ed; --bg:#f2f9fd; --card:#ffffff; --ink:#0f2a3d; --muted:#5b7a8d;
+  --line:#dcecf5; --green:#059669; --green-soft:#ecfdf5; --gold:#f59e0b;
+  --radius:20px; --shadow:0 10px 30px rgba(12,74,110,.10); --shadow-lg:0 24px 60px rgba(12,74,110,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font:inherit;color:inherit}
+img,svg{display:block}
+a{color:var(--sky-dark)}
+:focus-visible{outline:3px solid rgba(14,165,233,.55);outline-offset:2px;border-radius:8px}
+
+/* ---------- App shell ---------- */
+.app{max-width:1120px;margin:0 auto;padding:0 16px 110px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(242,249,253,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:-.02em;color:var(--sky-deep)}
+.logo .mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--sky),var(--sky-dark) 55%,var(--sunset));display:grid;place-items:center;box-shadow:0 8px 18px rgba(2,132,199,.35)}
+.logo em{font-style:normal;color:var(--sunset)}
+.logo small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:1.05rem;transition:.2s}
+.icon-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.badge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--sunset);color:#fff;font-size:.68rem;font-weight:800;display:grid;place-items:center}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--sunset),#fbbf24);color:#fff;font-weight:900;display:grid;place-items:center;border:2px solid #fff;box-shadow:var(--shadow)}
+.concept-pill{display:none;background:var(--sunset-soft);color:#c2410c;border:1px dashed #fdba74;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:99px}
+@media(min-width:640px){.concept-pill{display:inline-block}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:28px;margin-top:18px;padding:34px 22px 26px;color:#fff;background:linear-gradient(160deg,#38bdf8 0%,var(--sky-dark) 48%,var(--sky-deep) 100%);box-shadow:var(--shadow-lg)}
+.hero .sun{position:absolute;right:-30px;top:-30px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#fed7aa 0%,var(--sunset) 55%,rgba(249,115,22,0) 72%);opacity:.95}
+.hero-scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:130px;pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:640px}
+.eyebrow{display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:99px;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.03em;margin:14px 0 10px;font-weight:900}
+.hero h1 .hl{color:#ffedd5;text-decoration:underline;text-decoration-color:var(--sunset);text-decoration-thickness:5px;text-underline-offset:6px}
+.hero p{color:#e0f2fe;max-width:52ch;font-size:1.02rem}
+.search-card{position:relative;z-index:3;margin-top:22px;background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 18px 40px rgba(8,47,73,.30);display:grid;gap:10px}
+.field label{display:block;font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;background:#f8fcfe;font-weight:600}
+.field input:focus,.field select:focus{outline:none;border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px var(--sky-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 20px;font-weight:800;transition:.2s;text-decoration:none}
+.btn-sunset{background:linear-gradient(135deg,var(--sunset-2),var(--sunset));color:#fff;box-shadow:0 10px 22px rgba(249,115,22,.38)}
+.btn-sunset:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(249,115,22,.45)}
+.btn-sky{background:linear-gradient(135deg,var(--sky),var(--sky-dark));color:#fff;box-shadow:0 10px 22px rgba(2,132,199,.32)}
+.btn-sky:hover{transform:translateY(-2px)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--sky-deep)}
+.btn-ghost:hover{border-color:var(--sky)}
+.btn-block{width:100%}
+.hero-stats{position:relative;z-index:2;display:flex;gap:22px;flex-wrap:wrap;margin-top:20px}
+.hero-stats div b{font-size:1.25rem;display:block;line-height:1.1}
+.hero-stats div span{font-size:.78rem;color:#bae6fd;font-weight:600}
+@media(min-width:760px){.search-card{grid-template-columns:1.6fr 1fr 1fr auto;align-items:end}.hero{padding:46px 40px 40px}}
+
+/* ---------- Sections & chips ---------- */
+section.block{margin-top:34px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:16px}
+.sec-head h2{font-size:clamp(1.35rem,3.5vw,1.8rem);letter-spacing:-.02em;color:var(--sky-deep)}
+.sec-head p{color:var(--muted);font-size:.92rem}
+.sec-head .link{font-weight:800;color:var(--sunset);white-space:nowrap;font-size:.92rem}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 16px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:.9rem;color:var(--sky-deep);transition:.2s}
+.chip:hover{border-color:var(--sky)}
+.chip.active{background:var(--sky-deep);color:#fff;border-color:var(--sky-deep)}
+
+/* ---------- Destination cards ---------- */
+.dest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.dest-grid{grid-template-columns:repeat(4,1fr)}}
+.dest{position:relative;border-radius:22px;overflow:hidden;min-height:190px;text-align:left;color:#fff;box-shadow:var(--shadow);transition:.25s;width:100%}
+.dest:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.dest .scene{position:absolute;inset:0}
+.dest .scene svg{width:100%;height:100%}
+.dest .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,47,73,0) 38%,rgba(8,47,73,.72))}
+.dest .meta{position:absolute;left:14px;right:14px;bottom:12px;z-index:2}
+.dest .meta h3{font-size:1.18rem;line-height:1.15}
+.dest .meta p{font-size:.8rem;color:#e0f2fe;font-weight:600}
+.dest .from{margin-top:5px;font-size:.82rem;font-weight:800;color:#ffedd5}
+.dest .rate{position:absolute;top:12px;left:12px;z-index:2;background:rgba(255,255,255,.92);color:var(--sky-deep);font-size:.76rem;font-weight:900;padding:4px 9px;border-radius:99px}
+
+/* ---------- Offer banner ---------- */
+.offer{margin-top:30px;border-radius:24px;padding:24px;color:#fff;background:linear-gradient(120deg,var(--sunset-2),var(--sunset) 55%,#ea580c);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;box-shadow:0 18px 38px rgba(234,88,12,.30);position:relative;overflow:hidden}
+.offer::after{content:"";position:absolute;right:-40px;bottom:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.16)}
+.offer h3{font-size:1.45rem;letter-spacing:-.01em}
+.offer p{color:#ffedd5;max-width:48ch}
+.offer .code{position:relative;z-index:2;background:#fff;color:#c2410c;font-weight:900;letter-spacing:.08em;padding:11px 18px;border-radius:13px;border:2px dashed #fdba74}
+
+/* ---------- Hotel cards ---------- */
+.hotel-grid{display:grid;gap:16px}
+@media(min-width:760px){.hotel-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.hotel-grid{grid-template-columns:repeat(3,1fr)}}
+.hotel{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #eaf4fa;display:flex;flex-direction:column;transition:.25s}
+.hotel:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.hotel .thumb{position:relative;height:168px;flex:0 0 auto}
+.hotel .thumb svg{width:100%;height:100%}
+.heart{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;font-size:1.05rem;color:#94a3b8;box-shadow:0 6px 16px rgba(8,47,73,.22);transition:.2s}
+.heart:hover{transform:scale(1.1)}
+.heart.on{color:#e11d48}
+.heart.on svg path{fill:#e11d48;stroke:#e11d48}
+.tag{position:absolute;left:12px;top:12px;z-index:2;background:var(--sunset);color:#fff;font-size:.72rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
+.hotel .body{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.hotel .loc{font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sky-dark)}
+.hotel h3{font-size:1.12rem;line-height:1.25;color:var(--sky-deep)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:.85rem}
+.rating-row{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);font-weight:600}
+.rating-pill{background:var(--green);color:#fff;font-weight:900;font-size:.8rem;padding:3px 8px;border-radius:8px}
+.amen{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.amen span{background:var(--sky-soft);color:var(--sky-deep);font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:99px}
+.price-row{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:end;justify-content:space-between;gap:10px}
+.price b{font-size:1.35rem;color:var(--sky-deep)}
+.price s{color:#94a3b8;font-size:.88rem;margin-left:5px}
+.price small{display:block;color:var(--muted);font-size:.76rem;font-weight:600}
+.off{color:var(--green);font-weight:900;font-size:.82rem}
+.view-btn{background:var(--sky-deep);color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;transition:.2s}
+.view-btn:hover{background:var(--sky-dark)}
+
+/* ---------- Filters ---------- */
+.filters{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);display:grid;gap:14px;margin-bottom:18px}
+@media(min-width:860px){.filters{grid-template-columns:1.5fr 1.2fr 1fr 1fr;align-items:end}}
+.range-wrap{display:flex;align-items:center;gap:10px}
+.range-wrap output{font-weight:900;color:var(--sky-deep);white-space:nowrap;font-size:.92rem}
+input[type=range]{flex:1;accent-color:var(--sunset);height:6px}
+.rate-chips{display:flex;gap:7px}
+.rate-chips button{flex:1;padding:10px 4px;border-radius:12px;border:1.5px solid var(--line);background:#f8fcfe;font-weight:800;font-size:.86rem;color:var(--sky-deep)}
+.rate-chips button.active{background:var(--sunset);border-color:var(--sunset);color:#fff}
+.results-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;color:var(--muted);font-weight:600;font-size:.92rem;flex-wrap:wrap}
+.results-meta b{color:var(--sky-deep)}
+.clear-btn{color:var(--sunset);font-weight:800}
+.empty{background:#fff;border:2px dashed var(--line);border-radius:22px;padding:44px 22px;text-align:center;color:var(--muted)}
+.empty .big{font-size:2.6rem;margin-bottom:8px}
+.empty h3{color:var(--sky-deep);margin-bottom:6px}
+
+/* ---------- Why / trust ---------- */
+.why-grid{display:grid;gap:14px}
+@media(min-width:760px){.why-grid{grid-template-columns:repeat(3,1fr)}}
+.why{background:#fff;border-radius:20px;padding:20px;border:1px solid #eaf4fa;box-shadow:var(--shadow)}
+.why .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:1.35rem;margin-bottom:11px}
+.why h3{color:var(--sky-deep);margin-bottom:5px}
+.why p{color:var(--muted);font-size:.92rem}
+
+/* ---------- Tabs / bottom nav ---------- */
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:50;width:min(480px,calc(100% - 24px));background:rgba(12,74,110,.96);backdrop-filter:blur(12px);border-radius:22px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 20px 44px rgba(8,47,73,.42)}
+.bottom-nav button{color:#bae6fd;font-weight:700;font-size:.76rem;padding:8px 2px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.2s;position:relative}
+.bottom-nav button .nic{font-size:1.25rem;line-height:1}
+.bottom-nav button.active{background:#fff;color:var(--sky-deep)}
+.bottom-nav button.active .nic{transform:translateY(-1px)}
+.nav-dot{position:absolute;top:6px;right:calc(50% - 20px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--sunset);color:#fff;font-size:.65rem;font-weight:900;display:grid;place-items:center}
+
+/* ---------- Trips & profile ---------- */
+.trip-card{background:#fff;border-radius:20px;padding:18px;box-shadow:var(--shadow);border:1px solid #eaf4fa;display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px}
+.trip-thumb{width:84px;height:84px;border-radius:16px;overflow:hidden;flex:0 0 auto}
+.trip-thumb svg{width:100%;height:100%}
+.trip-card h3{color:var(--sky-deep)}
+.trip-card p{color:var(--muted);font-size:.9rem}
+.status{display:inline-block;background:var(--green-soft);color:var(--green);font-weight:900;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.cancel-btn{color:#e11d48;font-weight:800;border:1.5px solid #fecdd3;padding:9px 15px;border-radius:12px;background:#fff1f2}
+.profile-head{background:linear-gradient(140deg,var(--sky-dark),var(--sky-deep));color:#fff;border-radius:26px;padding:28px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow-lg)}
+.profile-head .avatar{width:72px;height:72px;font-size:1.7rem}
+.profile-head p{color:#bae6fd}
+.menu-card{background:#fff;border-radius:20px;box-shadow:var(--shadow);border:1px solid #eaf4fa;overflow:hidden;margin-top:18px}
+.menu-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-bottom:1px solid #eef6fb;font-weight:700;color:var(--sky-deep)}
+.menu-row:last-child{border-bottom:none}
+.menu-row small{display:block;color:var(--muted);font-weight:600}
+.menu-row .arr{margin-left:auto;color:#94a3b8}
+.switch{margin-left:auto;width:50px;height:28px;border-radius:99px;background:#cbd5e1;position:relative;transition:.2s;flex:0 0 auto}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.switch.on{background:var(--green)}
+.switch.on::after{left:25px}
+
+/* ---------- Modal / booking ---------- */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(8,47,73,.62);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center;padding:0}
+.overlay.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:94vh;overflow-y:auto;border-radius:26px 26px 0 0;animation:slideUp .32s ease;position:relative}
+@media(min-width:700px){.overlay{align-items:center;padding:22px}.sheet{border-radius:26px}}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet-hero{position:relative;height:220px}
+.sheet-hero svg{width:100%;height:100%}
+.close-btn{position:absolute;top:14px;right:14px;z-index:4;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);font-size:1.05rem;font-weight:900;color:var(--sky-deep);box-shadow:var(--shadow)}
+.sheet-body{padding:22px}
+.sheet-body h2{color:var(--sky-deep);font-size:1.5rem;line-height:1.2}
+.steps{display:flex;gap:6px;margin:16px 0}
+.steps span{flex:1;height:6px;border-radius:99px;background:var(--sky-soft)}
+.steps span.done{background:linear-gradient(90deg,var(--sky),var(--sunset))}
+.step-label{font-size:.78rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--sunset)}
+.form-grid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:560px){.form-grid.two{grid-template-columns:1fr 1fr}}
+.summary{background:var(--sand);border:1px solid #fed7aa;border-radius:18px;padding:18px;margin-top:16px}
+.summary .row{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:.95rem;color:#7c4a21}
+.summary .row.total{border-top:1px dashed #fdba74;margin-top:8px;padding-top:12px;font-weight:900;font-size:1.12rem;color:var(--sky-deep)}
+.summary .row .free{color:var(--green);font-weight:900}
+.note{font-size:.83rem;color:var(--muted);margin-top:10px}
+.err{color:#e11d48;font-weight:700;font-size:.88rem;margin-top:10px;min-height:1.2em}
+.success{text-align:center;padding:14px 4px 6px}
+.success .tick{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;font-size:2.4rem;color:var(--green);border:3px solid #a7f3d0}
+.success h2{margin-bottom:8px}
+.booking-id{display:inline-block;background:var(--sky-soft);color:var(--sky-deep);font-weight:900;letter-spacing:.1em;padding:10px 20px;border-radius:13px;margin:14px 0;font-size:1.05rem;border:1.5px dashed var(--sky)}
+.btn-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn-row .btn{flex:1;min-width:140px}
+
+/* ---------- Toast & footer ---------- */
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);z-index:100;background:var(--sky-deep);color:#fff;font-weight:700;padding:13px 20px;border-radius:15px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.3s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;text-align:center;color:var(--muted);font-size:.9rem}
+footer b{color:var(--sky-deep)}
+.disclaimer{margin-top:10px;background:var(--sunset-soft);border:1px dashed #fdba74;color:#9a3412;border-radius:14px;padding:12px 16px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo">
+      <span class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M2.5 19.5 9 7l3.5 5L15 8.5l6.5 11h-19Z" fill="#fff" opacity=".95"/><circle cx="18.2" cy="5.2" r="2.6" fill="#ffedd5"/></svg>
+      </span>
+      <span>Yatra<em>Go</em><small>Travel India, easy</small></span>
+    </div>
+    <span class="concept-pill">UI/UX Concept</span>
+    <div class="top-actions">
+      <button class="icon-btn" id="wishBtn" aria-label="Open wishlist" title="Wishlist">♡<span class="badge" id="wishBadge" hidden>0</span></button>
+      <button class="avatar" id="avatarBtn" aria-label="Open profile">M</button>
+    </div>
+  </div>
+</header>
+
+<main class="app">
+
+<!-- ================= EXPLORE ================= -->
+<div class="view active" id="view-explore">
+  <section class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <svg class="hero-scene" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 160 L180 60 L330 130 L520 30 L700 120 L880 45 L1040 125 L1200 70 L1200 160 Z" fill="rgba(255,255,255,.14)"/>
+      <path d="M0 160 L240 95 L430 150 L650 80 L860 145 L1050 100 L1200 140 L1200 160 Z" fill="rgba(8,47,73,.28)"/>
+      <path d="M520 30 L555 52 L535 58 L520 48 L505 58 L488 50 Z" fill="#fff" opacity=".9"/>
+    </svg>
+    <div class="hero-in">
+      <span class="eyebrow">✈ 120+ Indian destinations</span>
+      <h1>Your next yatra,<br>booked in <span class="hl">minutes.</span></h1>
+      <p>Beaches in Goa, palaces in Jaipur, snow in Manali and houseboats in Kerala — honest ₹ prices, no hidden charges at checkout.</p>
+      <form class="search-card" id="heroSearch">
+        <div class="field">
+          <label for="heroDest">Where to?</label>
+          <input id="heroDest" type="text" placeholder="Try “Goa” or “Jaipur”" autocomplete="off" list="destList">
+          <datalist id="destList"></datalist>
+        </div>
+        <div class="field">
+          <label for="heroDate">Check-in</label>
+          <input id="heroDate" type="date">
+        </div>
+        <div class="field">
+          <label for="heroGuests">Guests</label>
+          <select id="heroGuests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5+ guests</option></select>
+        </div>
+        <button class="btn btn-sunset" type="submit">Search stays →</button>
+      </form>
+      <div class="hero-stats">
+        <div><b>4.8★</b><span>concept rating target</span></div>
+        <div><b>₹0</b><span>hidden fees, ever</span></div>
+        <div><b>Free</b><span>cancellation options</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Travel moods">
+    <div class="chips" id="moodChips"></div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head">
+      <div><h2>Trending in India</h2><p>Tap a destination to see stays there.</p></div>
+      <button class="link" data-goto="stays">See all stays →</button>
+    </div>
+    <div class="dest-grid" id="destGrid"></div>
+  </section>
+
+  <div class="offer">
+    <div>
+      <h3>Monsoon Sale — up to 40% off stays 🌧</h3>
+      <p>Concept offer banner: green hills, fewer crowds, lower prices. Use the code at checkout in this prototype.</p>
+    </div>
+    <button class="code" id="copyCode" type="button">YATRA40 ⧉</button>
+  </div>
+
+  <section class="block">
+    <div class="sec-head">
+      <div><h2>Stays travellers love</h2><p>Top-rated picks across India, prices per night.</p></div>
+      <button class="link" data-goto="stays">View all →</button>
+    </div>
+    <div class="hotel-grid" id="trendingGrid"></div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head"><div><h2>Why YatraGo?</h2><p>Designed around how India actually travels.</p></div></div>
+    <div class="why-grid">
+      <div class="why"><div class="ic" style="background:var(--sky-soft)">🧾</div><h3>Full price upfront</h3><p>Taxes and fees shown before you tap “Book” — the total you see is the total you pay.</p></div>
+      <div class="why"><div class="ic" style="background:var(--sunset-soft)">📱</div><h3>UPI-first checkout</h3><p>UPI, cards and net-banking in two taps, designed for one-thumb use on the move.</p></div>
+      <div class="why"><div class="ic" style="background:var(--green-soft)">🛟</div><h3>Free cancellation</h3><p>Plans change. Clearly labelled free-cancellation stays, no fine-print hunting.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= STAYS ================= -->
+<div class="view" id="view-stays">
+  <section class="block" style="margin-top:22px">
+    <div class="sec-head">
+      <div><h2>Find your stay</h2><p>Search, filter by budget and rating, then sort your way.</p></div>
+    </div>
+    <div class="filters" role="search">
+      <div class="field">
+        <label for="staySearch">Destination or hotel</label>
+        <input id="staySearch" type="text" placeholder="e.g. Manali, houseboat, palace…" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="priceRange">Max price per night</label>
+        <div class="range-wrap">
+          <input id="priceRange" type="range" min="999" max="12000" step="100" value="12000">
+          <output id="priceOut" for="priceRange">₹12,000</output>
+        </div>
+      </div>
+      <div class="field">
+        <label>Minimum rating</label>
+        <div class="rate-chips" id="rateChips">
+          <button type="button" data-rate="0" class="active">Any</button>
+          <button type="button" data-rate="4">4.0+</button>
+          <button type="button" data-rate="4.5">4.5+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="sortSel">Sort by</label>
+        <select id="sortSel">
+          <option value="recommended">Recommended</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+          <option value="rating">Rating: highest first</option>
+        </select>
+      </div>
+    </div>
+    <div class="results-meta">
+      <span id="resultsMeta"></span>
+      <button class="clear-btn" id="clearFilters" type="button">Clear all filters ✕</button>
+    </div>
+    <div class="hotel-grid" id="hotelGrid"></div>
+    <div class="empty" id="hotelEmpty" hidden>
+      <div class="big" aria-hidden="true">🧭</div>
+      <h3>No stays match those filters</h3>
+      <p>Try a higher budget or a different destination — India is big, something will fit.</p>
+      <p style="margin-top:14px"><button class="btn btn-sky" id="emptyReset" type="button">Reset filters</button></p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= TRIPS ================= -->
+<div class="view" id="view-trips">
+  <section class="block" style="margin-top:22px">
+    <div class="sec-head">
+      <div><h2>My trips</h2><p>Bookings you confirm in this prototype appear here.</p></div>
+      <button class="link" data-goto="stays">+ Book a stay</button>
+    </div>
+    <div id="tripList"></div>
+    <div class="empty" id="tripEmpty">
+      <div class="big" aria-hidden="true">🎒</div>
+      <h3>No trips yet</h3>
+      <p>Your bag is packed and waiting. Find a stay and confirm a booking to see it here.</p>
+      <p style="margin-top:14px"><button class="btn btn-sunset" data-goto="explore" type="button">Explore destinations</button></p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PROFILE ================= -->
+<div class="view" id="view-profile">
+  <section class="block" style="margin-top:22px">
+    <div class="profile-head">
+      <div class="avatar" aria-hidden="true">M</div>
+      <div>
+        <h2 style="font-size:1.5rem">Namaste, Traveller 👋</h2>
+        <p>Concept profile · Level: Explorer · 1,240 Yatra Points (fictional)</p>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="sec-head"><div><h2>My wishlist</h2><p>Stays you saved with the heart button.</p></div></div>
+      <div class="hotel-grid" id="wishGrid"></div>
+      <div class="empty" id="wishEmpty">
+        <div class="big" aria-hidden="true">♡</div>
+        <h3>Nothing saved yet</h3>
+        <p>Tap the heart on any stay and it will wait for you here.</p>
+      </div>
+    </section>
+
+    <div class="menu-card" aria-label="Preferences">
+      <div class="menu-row"><span aria-hidden="true">🔔</span><span>Price-drop alerts<small>Get notified when a wishlist stay gets cheaper</small></span><button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Price-drop alerts"></button></div>
+      <div class="menu-row"><span aria-hidden="true">🌙</span><span>Weekend getaway ideas<small>One shortlist every Friday morning</small></span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Weekend getaway ideas"></button></div>
+      <div class="menu-row"><span aria-hidden="true">💳</span><span>Saved payment methods<small>UPI ····@okhdfc (concept placeholder)</small></span><span class="arr">›</span></div>
+      <div class="menu-row"><span aria-hidden="true">🗣</span><span>Language<small>English · हिन्दी available in full concept</small></span><span class="arr">›</span></div>
+      <div class="menu-row"><span aria-hidden="true">🛟</span><span>Help &amp; support<small>24×7 traveller support (concept)</small></span><span class="arr">›</span></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p><b>YatraGo</b> — a travel booking app concept for India, designed as a UI/UX portfolio project.</p>
+  <div class="disclaimer">⚠ Concept work only: YatraGo is a fictional brand. All hotels, prices, ratings and bookings on this page are invented for design demonstration — nothing here can be booked or paid for, and no real client is represented.</div>
+  <p style="margin-top:12px">Single-file HTML/CSS/JS prototype · No external images, fonts or libraries · Scenery drawn with inline SVG &amp; CSS gradients</p>
+</footer>
+</main>
+
+<nav class="bottom-nav" aria-label="Main">
+  <button type="button" data-tab="explore" class="active"><span class="nic" aria-hidden="true">🧭</span>Explore</button>
+  <button type="button" data-tab="stays"><span class="nic" aria-hidden="true">🛏</span>Stays</button>
+  <button type="button" data-tab="trips"><span class="nic" aria-hidden="true">🎒</span>Trips<span class="nav-dot" id="tripDot" hidden>0</span></button>
+  <button type="button" data-tab="profile"><span class="nic" aria-hidden="true">👤</span>Profile</button>
+</nav>
+
+<!-- ================= HOTEL / BOOKING MODAL ================= -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="sheet-hero" id="sheetHero"></div>
+    <button class="close-btn" id="closeSheet" type="button" aria-label="Close">✕</button>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============ Data (all fictional, for design demonstration) ============ */
+const DESTINATIONS = [
+  {name:"Goa", state:"Beaches · North & South", from:1499, rating:4.7, scene:"beach", mood:"Beach", grad:["#38bdf8","#f97316"]},
+  {name:"Jaipur", state:"Pink City · Rajasthan", from:1299, rating:4.6, scene:"fort", mood:"Heritage", grad:["#fb923c","#be123c"]},
+  {name:"Manali", state:"Himachal Pradesh", from:1699, rating:4.8, scene:"mountain", mood:"Mountains", grad:["#0ea5e9","#164e63"]},
+  {name:"Alleppey, Kerala", state:"Backwaters · Houseboats", from:2999, rating:4.9, scene:"backwater", mood:"Backwaters", grad:["#34d399","#0e7490"]},
+  {name:"Udaipur", state:"City of Lakes · Rajasthan", from:1899, rating:4.7, scene:"lake", mood:"Heritage", grad:["#f59e0b","#0369a1"]},
+  {name:"Rishikesh", state:"Yoga capital · Uttarakhand", from:999, rating:4.5, scene:"river", mood:"Adventure", grad:["#22d3ee","#166534"]},
+  {name:"Coorg", state:"Coffee country · Karnataka", from:2199, rating:4.6, scene:"hills", mood:"Mountains", grad:["#4ade80","#14532d"]},
+  {name:"Varanasi", state:"Ghats of the Ganga · UP", from:1099, rating:4.4, scene:"ghat", mood:"Spiritual", grad:["#fbbf24","#7c2d12"]}
+];
+const MOODS = ["All","Beach","Mountains","Heritage","Backwaters","Adventure","Spiritual"];
+
+const HOTELS = [
+  {id:"h1", name:"Palm Breeze Beach Resort", place:"Baga, Goa", dest:"Goa", price:3499, old:5499, rating:4.7, reviews:2314, stars:4, scene:"beach", grad:["#38bdf8","#fb923c"], tag:"Bestseller", freeCancel:true, amenities:["Beach access","Pool","Free breakfast","Wi-Fi"], desc:"Wake up to waves, walk 2 minutes to Baga beach, and end the day with a sunset shack dinner. Family rooms and a kids' pool included."},
+  {id:"h2", name:"The Pink Haveli Suites", place:"Old City, Jaipur", dest:"Jaipur", price:2799, old:4200, rating:4.6, reviews:1187, stars:4, scene:"fort", grad:["#fb923c","#be123c"], tag:"Heritage stay", freeCancel:true, amenities:["Rooftop cafe","Heritage tours","Wi-Fi","Airport pickup"], desc:"A restored haveli five minutes from Hawa Mahal, with frescoed courtyards and a rooftop view of the Pink City at golden hour."},
+  {id:"h3", name:"Snowline Mountain Lodge", place:"Old Manali, Manali", dest:"Manali", price:2299, old:3600, rating:4.8, reviews:964, stars:3, scene:"mountain", grad:["#0ea5e9","#164e63"], tag:"Mountain view", freeCancel:false, amenities:["Bonfire","Cafe","Heated rooms","Trek desk"], desc:"Pine forests, Beas river sounds and snow peaks from your balcony. The lodge cafe serves siddu and hot chocolate all day."},
+  {id:"h4", name:"Kumarakom Houseboat Retreat", place:"Alleppey, Kerala", dest:"Alleppey, Kerala", price:5999, old:8999, rating:4.9, reviews:743, stars:5, scene:"backwater", grad:["#34d399","#0e7490"], tag:"Unique stay", freeCancel:true, amenities:["Private houseboat","All meals","Sunset cruise","Crew included"], desc:"Your own kettuvallam houseboat with a chef on board — cruise the backwaters, eat karimeen fry, sleep to gentle water sounds."},
+  {id:"h5", name:"Lake Pichola Palace Hotel", place:"Lake Pichola, Udaipur", dest:"Udaipur", price:7499, old:11000, rating:4.8, reviews:1520, stars:5, scene:"lake", grad:["#f59e0b","#0369a1"], tag:"Luxury pick", freeCancel:true, amenities:["Lake view","Spa","Fine dining","Boat rides"], desc:"Marble corridors, jharokha windows and dinner facing the City Palace lights reflecting on Lake Pichola."},
+  {id:"h6", name:"Ganga Riverside Yoga Camp", place:"Tapovan, Rishikesh", dest:"Rishikesh", price:1199, old:1800, rating:4.5, reviews:2089, stars:3, scene:"river", grad:["#22d3ee","#166534"], tag:"Budget gem", freeCancel:true, amenities:["Yoga deck","Rafting desk","Satvik cafe","Wi-Fi"], desc:"Morning yoga facing the Ganga, rafting trips from the front desk, and wholesome cafe food — backpacker friendly prices."},
+  {id:"h7", name:"Coorg Coffee Estate Villa", place:"Madikeri, Coorg", dest:"Coorg", price:4299, old:6400, rating:4.6, reviews:612, stars:4, scene:"hills", grad:["#4ade80","#14532d"], tag:"Nature escape", freeCancel:false, amenities:["Coffee tour","Private villa","Bonfire","Home food"], desc:"A villa inside a working coffee estate. Walk the plantation at dawn, taste fresh filter coffee, spot hornbills by noon."},
+  {id:"h8", name:"Sunrise Ghat Heritage Inn", place:"Assi Ghat, Varanasi", dest:"Varanasi", price:1599, old:2400, rating:4.4, reviews:831, stars:3, scene:"ghat", grad:["#fbbf24","#7c2d12"], tag:"Ghat view", freeCancel:true, amenities:["Ghat view","Boat rides","Temple tours","Wi-Fi"], desc:"Steps from Assi Ghat — watch the sunrise aarti from the terrace, then take a dawn boat ride past the old city."},
+  {id:"h9", name:"Candolim Sands Boutique Stay", place:"Candolim, Goa", dest:"Goa", price:2199, old:3200, rating:4.3, reviews:1456, stars:3, scene:"beach", grad:["#7dd3fc","#f59e0b"], tag:"", freeCancel:true, amenities:["Pool","Scooter rental","Wi-Fi","Breakfast"], desc:"A calm boutique stay in quieter Candolim — pool mornings, beach evenings, and Fort Aguada a short scooter ride away."},
+  {id:"h10", name:"Amber Fort View Homestay", place:"Amer, Jaipur", dest:"Jaipur", price:1349, old:1999, rating:4.5, reviews:529, stars:3, scene:"fort", grad:["#fdba74","#9a3412"], tag:"Local favourite", freeCancel:true, amenities:["Home-cooked meals","Fort view","Family run","Wi-Fi"], desc:"Stay with a local family in Amer village — dal baati on the terrace with Amber Fort glowing above you at night."},
+  {id:"h11", name:"Solang Valley Adventure Camp", place:"Solang, Manali", dest:"Manali", price:1899, old:2750, rating:4.2, reviews:698, stars:3, scene:"mountain", grad:["#67e8f9","#155e75"], tag:"Adventure", freeCancel:false, amenities:["Tents & cottages","Paragliding desk","Bonfire","Meals included"], desc:"Camp under Himalayan stars near Solang Valley — paragliding, ATV rides and snow activities booked at the camp desk."},
+  {id:"h12", name:"Munnar Tea Garden Resort", place:"Munnar, Kerala", dest:"Alleppey, Kerala", price:3899, old:5600, rating:4.7, reviews:1104, stars:4, scene:"hills", grad:["#86efac","#065f46"], tag:"Hill station", freeCancel:true, amenities:["Tea garden view","Spa","Restaurant","Nature walks"], desc:"Mist rolling over tea gardens, cardamom-scented air and a spa that uses local spices. Kerala beyond the backwaters."}
+];
+
+/* ============ Helpers & state ============ */
+const $ = s => document.querySelector(s);
+const inr = n => "₹" + n.toLocaleString("en-IN");
+const state = {
+  tab:"explore", mood:"All", query:"", maxPrice:12000, minRating:0, sort:"recommended",
+  wishlist:new Set(), bookings:[], currentHotel:null, draft:null
+};
+let toastTimer;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* Inline SVG scenery — no external images anywhere */
+function sceneSVG(scene, grad, label){
+  const id = "g" + Math.random().toString(36).slice(2,9);
+  const sky = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${grad[0]}"/><stop offset="1" stop-color="${grad[1]}"/></linearGradient></defs><rect width="400" height="240" fill="url(#${id})"/><circle cx="322" cy="52" r="30" fill="#fff7ed" opacity=".95"/><circle cx="322" cy="52" r="46" fill="#ffedd5" opacity=".35"/>`;
+  const shapes = {
+    beach:`<path d="M0 168 Q100 148 200 168 T400 168 V240 H0Z" fill="#0284c7" opacity=".55"/><path d="M0 192 Q100 174 200 192 T400 192 V240 H0Z" fill="#fde68a"/><path d="M52 196 q6-52 34-74 M86 122 q-26-16-44-4 M86 122 q4-28 30-34 M86 122 q26-14 42 2" stroke="#166534" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    mountain:`<path d="M-10 240 L110 70 L190 170 L265 45 L410 240Z" fill="#0c4a6e" opacity=".72"/><path d="M265 45 L292 82 L272 90 L258 76 L244 88 L232 78Z" fill="#fff"/><path d="M110 70 L132 100 L114 106 L100 94 L88 104 L80 96Z" fill="#fff" opacity=".9"/><path d="M0 240 L70 160 L150 240Z M250 240 L330 150 L410 240Z" fill="#14532d" opacity=".65"/>`,
+    fort:`<path d="M0 240 V190 H400 V240Z" fill="#7c2d12" opacity=".55"/><path d="M60 195 V110 h34 v-18 h22 v18 h34 v85Z M210 195 V88 h40 v-20 h24 v20 h40 v107Z" fill="#9a3412"/><path d="M84 195 v-34 a14 14 0 0 1 28 0 v34Z M246 195 v-40 a16 16 0 0 1 32 0 v40Z" fill="#ffedd5"/><circle cx="262" cy="112" r="9" fill="#fde68a"/><circle cx="98" cy="132" r="7" fill="#fde68a"/>`,
+    backwater:`<path d="M0 150 Q120 132 240 150 T400 146 V240 H0Z" fill="#0e7490" opacity=".75"/><path d="M0 178 Q120 162 240 178 T400 174" stroke="#a5f3fc" stroke-width="5" fill="none" opacity=".7"/><path d="M120 168 q80-26 170 0 l-18 20 H142Z" fill="#78350f"/><path d="M165 152 q42-40 86 0Z" fill="#b45309"/><path d="M40 150 q4-58 30-84 M70 66 q-26-14-42-2 M70 66 q6-26 30-30" stroke="#166534" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    lake:`<path d="M0 158 H400 V240 H0Z" fill="#0369a1" opacity=".7"/><path d="M0 186 Q100 172 200 186 T400 186 M0 212 Q100 200 200 212 T400 212" stroke="#bae6fd" stroke-width="5" fill="none" opacity=".65"/><path d="M130 158 V96 h22 v-16 h16 v16 h22 v62Z M228 158 V110 h18 v-14 h14 v14 h18 v48Z" fill="#fff7ed"/><path d="M141 80 a11 12 0 0 1 22 0Z M239 96 a9 10 0 0 1 18 0Z" fill="#f59e0b"/>`,
+    river:`<path d="M0 240 L120 90 L210 175 L300 70 L400 160 V240Z" fill="#166534" opacity=".6"/><path d="M150 240 Q190 180 175 140 Q165 108 205 84" stroke="#7dd3fc" stroke-width="20" fill="none" stroke-linecap="round" opacity=".9"/><path d="M52 118 h120 M60 118 v26 M164 118 v26" stroke="#78350f" stroke-width="7" stroke-linecap="round"/>`,
+    hills:`<path d="M0 240 V150 Q110 95 220 140 T400 125 V240Z" fill="#166534" opacity=".72"/><path d="M0 205 Q120 168 240 198 T400 190 M0 228 Q140 198 280 224 T400 218" stroke="#bbf7d0" stroke-width="6" fill="none" opacity=".75"/><circle cx="78" cy="128" r="24" fill="#14532d"/><circle cx="330" cy="112" r="30" fill="#14532d" opacity=".85"/>`,
+    ghat:`<path d="M0 176 H400 V240 H0Z" fill="#0369a1" opacity=".72"/><path d="M0 204 Q100 192 200 204 T400 204" stroke="#fde68a" stroke-width="5" fill="none" opacity=".8"/><path d="M30 176 l28-14 h84 l28 14Z M210 176 l24-12 h76 l24 12Z" fill="#9a3412"/><path d="M86 162 V104 l14-22 14 22 v58Z M252 164 V116 l12-18 12 18 v48Z" fill="#7c2d12"/><circle cx="100" cy="128" r="6" fill="#fde68a"/>`
+  };
+  return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label||scene)} illustration">${sky}${shapes[scene]||shapes.hills}</svg>`;
+}
+function heartSVG(){ return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`; }
+
+/* ============ Tabs ============ */
+function goTab(tab){
+  state.tab = tab;
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tab));
+  document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(tab === "profile") renderWishlist();
+  if(tab === "trips") renderTrips();
+}
+document.querySelectorAll(".bottom-nav button").forEach(b => b.addEventListener("click", () => goTab(b.dataset.tab)));
+document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => goTab(b.dataset.goto)));
+$("#wishBtn").addEventListener("click", () => goTab("profile"));
+$("#avatarBtn").addEventListener("click", () => goTab("profile"));
+
+/* ============ Explore: moods + destinations ============ */
+function renderMoods(){
+  $("#moodChips").innerHTML = MOODS.map(m =>
+    `<button type="button" class="chip ${state.mood===m?"active":""}" data-mood="${m}">${m==="All"?"✨ All trips":m}</button>`).join("");
+  document.querySelectorAll("[data-mood]").forEach(c => c.addEventListener("click", () => {
+    state.mood = c.dataset.mood; renderMoods(); renderDestinations();
+  }));
+}
+function renderDestinations(){
+  const list = DESTINATIONS.filter(d => state.mood === "All" || d.mood === state.mood);
+  $("#destGrid").innerHTML = list.map(d => `
+    <button type="button" class="dest" data-dest="${esc(d.name)}" aria-label="See stays in ${esc(d.name)}">
+      <span class="scene">${sceneSVG(d.scene, d.grad, d.name)}</span>
+      <span class="shade"></span>
+      <span class="rate">★ ${d.rating.toFixed(1)}</span>
+      <span class="meta"><h3>${esc(d.name)}</h3><p>${esc(d.state)}</p><p class="from">Stays from ${inr(d.from)}/night</p></span>
+    </button>`).join("") || `<p style="color:var(--muted)">No destinations in this mood yet.</p>`;
+  document.querySelectorAll("[data-dest]").forEach(el => el.addEventListener("click", () => {
+    state.query = el.dataset.dest.split(",")[0];
+    $("#staySearch").value = state.query;
+    applyFilters(); goTab("stays");
+    toast("Showing stays in " + el.dataset.dest + " ✈");
+  }));
+}
+$("#destList").innerHTML = DESTINATIONS.map(d => `<option value="${esc(d.name)}">`).join("");
+
+/* ============ Hotel cards ============ */
+function hotelCard(h){
+  const off = Math.round((1 - h.price / h.old) * 100);
+  const wished = state.wishlist.has(h.id);
+  return `<article class="hotel">
+    <div class="thumb">${sceneSVG(h.scene, h.grad, h.name)}
+      ${h.tag ? `<span class="tag">${esc(h.tag)}</span>` : ""}
+      <button type="button" class="heart ${wished?"on":""}" data-heart="${h.id}" aria-label="${wished?"Remove":"Save"} ${esc(h.name)} ${wished?"from":"to"} wishlist" aria-pressed="${wished}">${heartSVG()}</button>
+    </div>
+    <div class="body">
+      <p class="loc">📍 ${esc(h.place)}</p>
+      <h3>${esc(h.name)}</h3>
+      <p class="stars" aria-label="${h.stars} star property">${"★".repeat(h.stars)}${"☆".repeat(5-h.stars)}</p>
+      <p class="rating-row"><span class="rating-pill">${h.rating.toFixed(1)}</span> ${h.reviews.toLocaleString("en-IN")} reviews ${h.freeCancel ? "· <span style='color:var(--green);font-weight:800'>Free cancellation</span>" : ""}</p>
+      <div class="amen">${h.amenities.slice(0,3).map(a=>`<span>${esc(a)}</span>`).join("")}</div>
+      <div class="price-row">
+        <p class="price"><b>${inr(h.price)}</b><s>${inr(h.old)}</s> <span class="off">${off}% off</span><small>per night + taxes</small></p>
+        <button type="button" class="view-btn" data-view="${h.id}">View →</button>
+      </div>
+    </div>
+  </article>`;
+}
+function bindCards(scope){
+  scope.querySelectorAll("[data-heart]").forEach(b => b.addEventListener("click", () => toggleWish(b.dataset.heart)));
+  scope.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => openHotel(b.dataset.view)));
+}
+function toggleWish(id){
+  const h = HOTELS.find(x => x.id === id);
+  if(state.wishlist.has(id)){ state.wishlist.delete(id); toast("Removed from wishlist"); }
+  else { state.wishlist.add(id); toast("Saved " + h.name + " to wishlist ♡"); }
+  updateBadges(); refreshCardAreas();
+}
+function updateBadges(){
+  const wb = $("#wishBadge");
+  wb.hidden = state.wishlist.size === 0; wb.textContent = state.wishlist.size;
+  const td = $("#tripDot");
+  td.hidden = state.bookings.length === 0; td.textContent = state.bookings.length;
+}
+function refreshCardAreas(){
+  renderTrending(); applyFilters(false); renderWishlist();
+}
+function renderTrending(){
+  const top = [...HOTELS].sort((a,b) => b.rating - a.rating).slice(0,3);
+  const grid = $("#trendingGrid"); grid.innerHTML = top.map(hotelCard).join(""); bindCards(grid);
+}
+
+/* ============ Stays: search / filter / sort ============ */
+function filteredHotels(){
+  const q = state.query.trim().toLowerCase();
+  let list = HOTELS.filter(h =>
+    h.price <= state.maxPrice &&
+    h.rating >= state.minRating &&
+    (!q || (h.name + " " + h.place + " " + h.dest + " " + h.amenities.join(" ")).toLowerCase().includes(q))
+  );
+  if(state.sort === "price-low") list.sort((a,b) => a.price - b.price);
+  else if(state.sort === "price-high") list.sort((a,b) => b.price - a.price);
+  else if(state.sort === "rating") list.sort((a,b) => b.rating - a.rating || b.reviews - a.reviews);
+  else list.sort((a,b) => (b.rating * Math.log10(b.reviews+10)) - (a.rating * Math.log10(a.reviews+10)));
+  return list;
+}
+function applyFilters(announce = true){
+  const list = filteredHotels();
+  const grid = $("#hotelGrid");
+  grid.innerHTML = list.map(hotelCard).join("");
+  bindCards(grid);
+  $("#hotelEmpty").hidden = list.length > 0;
+  grid.hidden = list.length === 0;
+  $("#resultsMeta").innerHTML = `<span><b>${list.length}</b> stay${list.length===1?"":"s"} found${state.query ? ` for “<b>${esc(state.query)}</b>”` : " across India"} · up to <b>${inr(state.maxPrice)}</b>/night${state.minRating ? ` · rated <b>${state.minRating}+</b>` : ""}</span>`;
+  if(announce && state.tab === "stays") { /* live region via resultsMeta */ }
+}
+$("#staySearch").addEventListener("input", e => { state.query = e.target.value; applyFilters(); });
+$("#priceRange").addEventListener("input", e => {
+  state.maxPrice = Number(e.target.value);
+  $("#priceOut").textContent = inr(state.maxPrice);
+  applyFilters();
+});
+document.querySelectorAll("#rateChips button").forEach(b => b.addEventListener("click", () => {
+  state.minRating = Number(b.dataset.rate);
+  document.querySelectorAll("#rateChips button").forEach(x => x.classList.toggle("active", x === b));
+  applyFilters();
+}));
+$("#sortSel").addEventListener("change", e => { state.sort = e.target.value; applyFilters(); });
+function resetFilters(){
+  state.query = ""; state.maxPrice = 12000; state.minRating = 0; state.sort = "recommended";
+  $("#staySearch").value = ""; $("#priceRange").value = 12000; $("#priceOut").textContent = inr(12000);
+  $("#sortSel").value = "recommended";
+  document.querySelectorAll("#rateChips button").forEach(x => x.classList.toggle("active", x.dataset.rate === "0"));
+  applyFilters(); toast("Filters cleared — showing all stays");
+}
+$("#clearFilters").addEventListener("click", resetFilters);
+$("#emptyReset").addEventListener("click", resetFilters);
+
+/* Hero search → jumps into Stays with the query applied */
+const todayISO = new Date().toISOString().slice(0,10);
+$("#heroDate").min = todayISO; $("#heroDate").value = todayISO;
+$("#heroSearch").addEventListener("submit", e => {
+  e.preventDefault();
+  state.query = $("#heroDest").value.trim().split(",")[0];
+  $("#staySearch").value = state.query;
+  applyFilters(); goTab("stays");
+  toast(state.query ? "Stays in " + state.query + " · " + $("#heroGuests").value + " guest(s)" : "Showing all stays across India");
+});
+$("#copyCode").addEventListener("click", () => {
+  if(navigator.clipboard) navigator.clipboard.writeText("YATRA40").catch(()=>{});
+  toast("Code YATRA40 copied — apply it in the booking step 🎉");
+});
+
+/* ============ Wishlist & trips ============ */
+function renderWishlist(){
+  const list = HOTELS.filter(h => state.wishlist.has(h.id));
+  const grid = $("#wishGrid");
+  grid.innerHTML = list.map(hotelCard).join(""); bindCards(grid);
+  $("#wishEmpty").hidden = list.length > 0;
+  grid.hidden = list.length === 0;
+}
+function fmtDate(iso){
+  return new Date(iso + "T00:00:00").toLocaleDateString("en-IN", {weekday:"short", day:"numeric", month:"short", year:"numeric"});
+}
+function renderTrips(){
+  const wrap = $("#tripList");
+  $("#tripEmpty").hidden = state.bookings.length > 0;
+  wrap.innerHTML = state.bookings.map(b => `
+    <article class="trip-card">
+      <div class="trip-thumb">${sceneSVG(b.hotel.scene, b.hotel.grad, b.hotel.name)}</div>
+      <div style="flex:1;min-width:200px">
+        <span class="status">✓ Confirmed</span>
+        <h3>${esc(b.hotel.name)}</h3>
+        <p>📍 ${esc(b.hotel.place)} · Booking ID <b>${b.id}</b></p>
+        <p>🗓 ${fmtDate(b.checkin)} → ${fmtDate(b.checkout)} · ${b.nights} night${b.nights===1?"":"s"} · ${b.guests} guest${b.guests===1?"":"s"}</p>
+        <p>Total paid (concept): <b style="color:var(--sky-deep)">${inr(b.total)}</b></p>
+      </div>
+      <button type="button" class="cancel-btn" data-cancel="${b.id}">Cancel booking</button>
+    </article>`).join("");
+  wrap.querySelectorAll("[data-cancel]").forEach(btn => btn.addEventListener("click", () => {
+    state.bookings = state.bookings.filter(x => x.id !== btn.dataset.cancel);
+    updateBadges(); renderTrips();
+    toast("Booking " + btn.dataset.cancel + " cancelled — full refund (concept) 💸");
+  }));
+}
+document.querySelectorAll(".switch").forEach(sw => sw.addEventListener("click", () => {
+  const on = sw.classList.toggle("on");
+  sw.setAttribute("aria-checked", String(on));
+  toast(on ? "Preference turned on" : "Preference turned off");
+}));
+
+/* ============ Hotel detail + booking flow (3 steps in one sheet) ============ */
+const overlay = $("#overlay");
+function openSheet(){ overlay.classList.add("open"); document.body.style.overflow = "hidden"; $("#closeSheet").focus(); }
+function closeSheet(){ overlay.classList.remove("open"); document.body.style.overflow = ""; }
+$("#closeSheet").addEventListener("click", closeSheet);
+overlay.addEventListener("click", e => { if(e.target === overlay) closeSheet(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && overlay.classList.contains("open")) closeSheet(); });
+
+function stepsBar(step){
+  return `<div class="steps" aria-hidden="true">${[1,2,3].map(i=>`<span class="${i<=step?"done":""}"></span>`).join("")}</div>`;
+}
+function openHotel(id){
+  const h = HOTELS.find(x => x.id === id);
+  state.currentHotel = h;
+  const inD = new Date(); inD.setDate(inD.getDate() + 7);
+  const outD = new Date(); outD.setDate(outD.getDate() + 9);
+  state.draft = {checkin:inD.toISOString().slice(0,10), checkout:outD.toISOString().slice(0,10), guests:2, name:"", phone:"", code:""};
+  $("#sheetHero").innerHTML = sceneSVG(h.scene, h.grad, h.name);
+  renderStep1();
+  openSheet();
+}
+function renderStep1(){
+  const h = state.currentHotel, d = state.draft;
+  const wished = state.wishlist.has(h.id);
+  $("#sheetBody").innerHTML = `
+    <p class="loc" style="font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sky-dark)">📍 ${esc(h.place)}</p>
+    <h2 id="sheetTitle">${esc(h.name)}</h2>
+    <p class="rating-row" style="margin-top:8px"><span class="rating-pill">${h.rating.toFixed(1)}</span> ${h.reviews.toLocaleString("en-IN")} reviews · <span class="stars">${"★".repeat(h.stars)}</span> ${h.freeCancel ? "· <span style='color:var(--green);font-weight:800'>Free cancellation</span>" : "· Non-refundable rate"}</p>
+    <p style="color:var(--muted);margin-top:12px">${esc(h.desc)}</p>
+    <div class="amen" style="margin-top:14px">${h.amenities.map(a=>`<span>✓ ${esc(a)}</span>`).join("")}</div>
+    ${stepsBar(1)}
+    <p class="step-label">Step 1 of 3 · Dates & guests</p>
+    <div class="form-grid two">
+      <div class="field"><label for="bkIn">Check-in</label><input id="bkIn" type="date" min="${todayISO}" value="${d.checkin}"></div>
+      <div class="field"><label for="bkOut">Check-out</label><input id="bkOut" type="date" min="${todayISO}" value="${d.checkout}"></div>
+      <div class="field"><label for="bkGuests">Guests</label>
+        <select id="bkGuests">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${d.guests===n?"selected":""}>${n} guest${n===1?"":"s"}</option>`).join("")}</select>
+      </div>
+      <div class="field"><label>Price per night</label><input type="text" value="${inr(h.price)} (was ${inr(h.old)})" readonly aria-readonly="true"></div>
+    </div>
+    <p class="err" id="step1Err" role="alert"></p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-ghost" id="sheetWish">${wished ? "♥ Saved" : "♡ Save to wishlist"}</button>
+      <button type="button" class="btn btn-sunset" id="toStep2">See price summary →</button>
+    </div>
+    <p class="note">Concept prototype — no real reservation or payment will be made.</p>`;
+  $("#sheetWish").addEventListener("click", () => { toggleWish(h.id); renderStep1(); });
+  $("#toStep2").addEventListener("click", () => {
+    d.checkin = $("#bkIn").value; d.checkout = $("#bkOut").value; d.guests = Number($("#bkGuests").value);
+    const nights = Math.round((new Date(d.checkout) - new Date(d.checkin)) / 86400000);
+    if(!d.checkin || !d.checkout || nights < 1){
+      $("#step1Err").textContent = "Please pick a check-out date after your check-in date (minimum 1 night).";
+      return;
+    }
+    d.nights = nights;
+    renderStep2();
+  });
+}
+function priceBreakdown(){
+  const h = state.currentHotel, d = state.draft;
+  const base = h.price * d.nights;
+  const discount = d.code.trim().toUpperCase() === "YATRA40" ? Math.round(base * 0.10) : 0;
+  const taxes = Math.round((base - discount) * 0.12);
+  return {base, discount, taxes, total: base - discount + taxes};
+}
+function renderStep2(){
+  const h = state.currentHotel, d = state.draft, p = priceBreakdown();
+  $("#sheetBody").innerHTML = `
+    <p class="step-label">Step 2 of 3 · Review & confirm</p>
+    <h2 id="sheetTitle" style="margin-top:6px">${esc(h.name)}</h2>
+    <p style="color:var(--muted);margin-top:6px">📍 ${esc(h.place)}<br>🗓 ${fmtDate(d.checkin)} → ${fmtDate(d.checkout)} · ${d.nights} night${d.nights===1?"":"s"} · ${d.guests} guest${d.guests===1?"":"s"}</p>
+    ${stepsBar(2)}
+    <div class="form-grid two">
+      <div class="field"><label for="bkName">Guest name</label><input id="bkName" type="text" placeholder="e.g. Aarav Sharma" value="${esc(d.name)}" autocomplete="name"></div>
+      <div class="field"><label for="bkPhone">Mobile (for booking updates)</label><input id="bkPhone" type="tel" placeholder="10-digit mobile" value="${esc(d.phone)}" autocomplete="tel" maxlength="13"></div>
+      <div class="field"><label for="bkCode">Offer code (try YATRA40)</label><input id="bkCode" type="text" placeholder="Optional" value="${esc(d.code)}" style="text-transform:uppercase"></div>
+      <div class="field"><label>Payment</label><input type="text" value="UPI · pay at confirmation (concept)" readonly aria-readonly="true"></div>
+    </div>
+    <div class="summary" aria-label="Price summary">
+      <div class="row"><span>${inr(h.price)} × ${d.nights} night${d.nights===1?"":"s"}</span><span>${inr(p.base)}</span></div>
+      ${p.discount ? `<div class="row"><span>YATRA40 offer (−10%)</span><span class="free">− ${inr(p.discount)}</span></div>` : ""}
+      <div class="row"><span>Taxes & fees (12% GST)</span><span>${inr(p.taxes)}</span></div>
+      <div class="row"><span>Cancellation</span><span class="${h.freeCancel?"free":""}">${h.freeCancel ? "Free before check-in" : "Non-refundable"}</span></div>
+      <div class="row total"><span>Total to pay</span><span>${inr(p.total)}</span></div>
+    </div>
+    <p class="err" id="step2Err" role="alert"></p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-ghost" id="backStep1">← Back</button>
+      <button type="button" class="btn btn-sunset" id="confirmBtn">Confirm booking · ${inr(p.total)}</button>
+    </div>
+    <p class="note">By confirming in this prototype you agree to nothing at all — it is a design concept, and no money moves.</p>`;
+  $("#bkCode").addEventListener("change", e => { d.code = e.target.value; d.name = $("#bkName").value; d.phone = $("#bkPhone").value; renderStep2(); toast(d.code.trim().toUpperCase()==="YATRA40" ? "YATRA40 applied — 10% off 🎉" : "Code not recognised in this concept"); });
+  $("#backStep1").addEventListener("click", () => { d.name = $("#bkName").value; d.phone = $("#bkPhone").value; d.code = $("#bkCode").value; renderStep1(); });
+  $("#confirmBtn").addEventListener("click", () => {
+    d.name = $("#bkName").value.trim(); d.phone = $("#bkPhone").value.trim(); d.code = $("#bkCode").value;
+    const digits = d.phone.replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
+    if(d.name.length < 2){ $("#step2Err").textContent = "Please enter the guest's name."; $("#bkName").focus(); return; }
+    if(digits.length !== 10){ $("#step2Err").textContent = "Please enter a valid 10-digit Indian mobile number."; $("#bkPhone").focus(); return; }
+    const finalPrice = priceBreakdown();
+    const booking = {
+      id:"YG-" + Math.random().toString(36).slice(2,8).toUpperCase(),
+      hotel:h, checkin:d.checkin, checkout:d.checkout, nights:d.nights, guests:d.guests,
+      name:d.name, total:finalPrice.total
+    };
+    state.bookings.unshift(booking);
+    updateBadges(); renderTrips();
+    renderStep3(booking);
+  });
+}
+function renderStep3(b){
+  $("#sheetBody").innerHTML = `
+    ${stepsBar(3)}
+    <div class="success">
+      <div class="tick" aria-hidden="true">✓</div>
+      <p class="step-label">Step 3 of 3 · Done</p>
+      <h2 id="sheetTitle">Booking confirmed, ${esc(b.name.split(" ")[0])}! 🎉</h2>
+      <p style="color:var(--muted)">${esc(b.hotel.name)} · ${esc(b.hotel.place)}<br>${fmtDate(b.checkin)} → ${fmtDate(b.checkout)} · ${b.nights} night${b.nights===1?"":"s"} · ${b.guests} guest${b.guests===1?"":"s"}<br>Total (concept): <b style="color:var(--sky-deep)">${inr(b.total)}</b></p>
+      <div class="booking-id">Booking ID · ${b.id}</div>
+      <p class="note">In the real product, a confirmation would go to your mobile and email. Here, your trip is saved under the Trips tab.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="doneExplore">Keep exploring</button>
+        <button type="button" class="btn btn-sky" id="doneTrips">View my trips →</button>
+      </div>
+    </div>`;
+  $("#doneExplore").addEventListener("click", closeSheet);
+  $("#doneTrips").addEventListener("click", () => { closeSheet(); goTab("trips"); });
+}
+
+/* ============ Init ============ */
+renderMoods();
+renderDestinations();
+renderTrending();
+applyFilters(false);
+renderWishlist();
+renderTrips();
+updateBadges();
+</script>
+</body>
+</html>
